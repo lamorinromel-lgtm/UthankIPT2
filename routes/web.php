@@ -1,0 +1,21 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DebtorController;
+use App\Http\Controllers\LoanController;
+
+Route::get('/', function () {
+    return redirect('/debtors');
+});
+
+Route::get('/debtors', [DebtorController::class, 'index'])
+    ->name('debtors.index');
+
+Route::get('/debtor/{debtor}', [DebtorController::class, 'show'])
+    ->name('debtors.show');
+
+Route::get('/loans', [LoanController::class, 'index'])
+    ->name('loans.index');
+
+Route::get('/loans/{id}', [LoanController::class, 'show'])
+    ->name('loans.show');
