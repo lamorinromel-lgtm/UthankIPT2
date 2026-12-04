@@ -1,62 +1,92 @@
-
 <x-layouts.app title="View Loan">
 
-    <div class="flex flex-col gap-5">
+    <div class="flex flex-col gap-6">
 
-        <div>
-            <h1 class="text-3xl font-semibold tracking-tight">
-                View Loan
-            </h1>
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+                <h1 class="text-3xl font-semibold tracking-tight">
+                    Loan Information
+                </h1>
 
-            <p class="mt-2 text-sm text-stone-600 dark:text-stone-400">
-                Loan ID: {{ $loan->id }}
-            </p>
-        </div>
-
-        <div class="rounded-xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
-
-            <h2 class="mb-4 text-lg font-semibold">
-                Loan Details
-            </h2>
-
-            <div class="grid grid-cols-2 gap-4">
-
-                <div>
-                    <p class="text-sm text-stone-500">Debtor</p>
-                    <p class="font-semibold">
-                        {{ $loan->debtor->lname }},
-                        {{ $loan->debtor->fname }}
-                    </p>
-                </div>
-
-                <div>
-                    <p class="text-sm text-stone-500">Type</p>
-                    <p class="font-semibold">
-                        {{ ucfirst($loan->type) }}
-                    </p>
-                </div>
-
-                <div>
-                    <p class="text-sm text-stone-500">Term</p>
-                    <p class="font-semibold">
-                        {{ $loan->terms }}
-                    </p>
-                </div>
-
-                <div>
-                    <p class="text-sm text-stone-500">Principal</p>
-                    <p class="font-semibold">
-                        ₱{{ number_format($loan->principal, 2) }}
-                    </p>
-                </div>
-
+                <p class="mt-2 text-sm text-stone-500 dark:text-stone-400">
+                    Loan Reference: #{{ $loan->id }}
+                </p>
             </div>
+
+            <a href="{{ route('loans.index') }}"
+                class="w-fit rounded-lg border border-stone-300 px-4 py-2 text-sm font-semibold hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-800">
+                Back to Loans
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+
+            <div class="rounded-xl bg-teal-700 p-6 text-white lg:col-span-1">
+                <p class="text-sm text-teal-100">Principal Amount</p>
+
+                <h2 class="mt-2 text-3xl font-bold">
+                    ₱{{ number_format($loan->principal, 2) }}
+                </h2>
+
+                <div class="mt-6 border-t border-teal-500 pt-4">
+                    <p class="text-sm text-teal-100">Loan Status</p>
+                    <p class="mt-1 text-lg font-semibold">
+                        {{ ucfirst($loan->status) }}
+                    </p>
+                </div>
+            </div>
+
+            <div class="rounded-xl border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900 lg:col-span-2">
+
+                <h2 class="mb-5 text-lg font-semibold">
+                    Loan Details
+                </h2>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+                    <div>
+                        <p class="text-sm text-stone-500 dark:text-stone-400">Debtor Name</p>
+                        <p class="mt-1 font-semibold">
+                            {{ $loan->debtor->lname }}, {{ $loan->debtor->fname }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-stone-500 dark:text-stone-400">Loan Type</p>
+                        <p class="mt-1 font-semibold">
+                            {{ ucfirst($loan->type) }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-stone-500 dark:text-stone-400">Loan Term</p>
+                        <p class="mt-1 font-semibold">
+                            {{ $loan->terms }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-stone-500 dark:text-stone-400">Loan ID</p>
+                        <p class="mt-1 font-semibold">
+                            #{{ $loan->id }}
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
 
         <div>
-            <h2 class="mb-3 text-lg font-semibold">
-                Payment Records
-            </h2>
+            <div class="mb-4">
+                <h2 class="text-xl font-semibold">
+                    Payment Records
+                </h2>
+
+                <p class="mt-1 text-sm text-stone-500 dark:text-stone-400">
+                    List of scheduled payments for this loan.
+                </p>
+            </div>
 
             <div class="overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
 
@@ -80,15 +110,11 @@
                                     {{ $payment->date }}
                                 </td>
 
-                                <td class="px-5 py-4">
-                                    -
-                                </td>
+                                <td class="px-5 py-4">-</td>
 
-                                <td class="px-5 py-4">
-                                    -
-                                </td>
+                                <td class="px-5 py-4">-</td>
 
-                                <td class="px-5 py-4">
+                                <td class="px-5 py-4 font-semibold">
                                     ₱{{ number_format($payment->payable, 2) }}
                                 </td>
                             </tr>
@@ -108,13 +134,6 @@
                 </table>
 
             </div>
-        </div>
-
-        <div>
-            <a href="{{ route('loans.index') }}"
-                class="text-sm font-semibold text-teal-700 hover:underline dark:text-teal-300">
-                Back to Loans
-            </a>
         </div>
 
     </div>
