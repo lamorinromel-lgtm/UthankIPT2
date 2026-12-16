@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DebtorController;
 use App\Http\Controllers\LoanController;
+use App\Http\Controllers\DailyCollectionController;
 
 Route::get('/', function () {
     return redirect('/debtors');
@@ -19,3 +20,6 @@ Route::get('/loans', [LoanController::class, 'index'])
 
 Route::get('/loans/{id}', [LoanController::class, 'show'])
     ->name('loans.show');
+
+Route::get('/daily-collection', [DailyCollectionController::class, 'index'])
+    ->name('daily-collection.index');
